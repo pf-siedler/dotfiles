@@ -7,8 +7,8 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796209341,
-        "narHash": "sha256-+/1O0ToJj7WdUze6FQLhhx0AbJArC7fWWB/W7BWTA2U=",
+        "lastModified": 1796723552,
+        "narHash": "sha256-eTbBVKeIgVN2fTmHy47QzGKXolKGAhyNRHzVOx/e/jA=",
         "path": "/Users/pf-siedler/herp/codex",
         "type": "path"
       },

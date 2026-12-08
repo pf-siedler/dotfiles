@@ -5,8 +5,6 @@ let
     inherit (pkgs.stdenv.hostPlatform) system;
     config = { allowUnfree = true; };
   };
-  # DataDog/pup は nixpkgs 未登録かつ新しい rustc を要求するため unstable でビルドする
-  pup = unstablePkgs.callPackage ./pkgs/pup.nix { };
 in
 {
   home.username = "pf-siedler";
@@ -14,10 +12,14 @@ in
   home.packages = [
     unstablePkgs.claude-code
     unstablePkgs.herdr
-    pup
+    # DataDog/pup (nixpkgs の pup は ericchiang/pup という別物)
+    unstablePkgs.datadog-pup
   ];
   # nixpkgs 版 claude-code は組み込みのルート CA ストアを持たないため明示的に渡す
   home.sessionVariables.NODE_EXTRA_CA_CERTS = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+  # リポジトリ・ディレクトリごとに同じプロバイダを重複ダウンロードしないよう共有キャッシュを使う
+  # （ディレクトリは Terraform が作らないので事前に作っておくこと）
+  home.sessionVariables.TF_PLUGIN_CACHE_DIR = "$HOME/.terraform.d/plugin-cache";
   codex.standardPackages.enable = true;
   nix = {
     package = pkgs.nixVersions.stable;
